@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  background: #0c1a2a;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+body {
+  @apply bg-ink text-fog font-sans antialiased;
+}
+:focus-visible {
+  outline: 2px solid #e3b04b;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   FALCON CRYPTO MARKETS - NAVIGATION PRELOADER
+========================================== */
+
+.navigation-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 12, 0.76);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: preloaderFadeIn 0.25s ease forwards;
+}
+
+/* Preloader container */
+
+.preloader-content {
+  width: 260px;
+  max-width: calc(100vw - 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 27px 22px;
+  border: 1px solid rgba(113, 50, 245, 0.15);
+  border-radius: 16px;
+  background: rgba(17, 14, 29, 0.94);
+  box-shadow: 0 15px 55px rgba(0, 0, 0, 0.35);
+}
+
+/* Three-bar trading animation */
+
+.trading-chart {
+  width: 75px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: hidden;
+}
+
+.candles {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.candle {
+  width: 5px;
+  min-height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #a77bff 0%, #7132f5 100%);
+  box-shadow: 0 0 9px rgba(113, 50, 245, 0.28);
+  transform-origin: center;
+  animation: tradingBars 0.85s ease-in-out infinite alternate;
+}
+
+/* Loading text */
+
+.trading-loading {
+  margin: 15px 0 5px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.preloader-caption {
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  text-align: center;
+}
+
+/* Animations */
+
+@keyframes tradingBars {
+  0% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes preloaderFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 480px) {
+  .preloader-content {
+    width: 230px;
+    padding: 24px 18px;
+  }
+
+  .trading-chart {
+    height: 38px;
+  }
+
+  .trading-loading {
+    font-size: 10px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .candle {
+    animation: none;
+    transform: none;
+  }
+
+  .navigation-preloader {
+    animation: none;
+  }
+}
