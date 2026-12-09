@@ -9,7 +9,7 @@ export const site = {
   name: "Falcon Crypto Markets",
   legalName: "Falcon Crypto Markets Ltd.",
   tagline: "Trade crypto, stocks and currencies in one place",
-  description: "A multi-asset trading platform template built with Next.js.",
+  description: "A multi-asset trading platform",
   maxLeverage: 20, // set to what your licence allows
   licence: "Regulated by Falcon Crypto Market", // required for a real brokerage
   loginUrl: "#",
