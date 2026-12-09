@@ -9,8 +9,8 @@ export const site = {
   name: "Falcon Crypto Markets",
   legalName: "Falcon Crypto Markets Ltd.",
   tagline: "Trade crypto, stocks and currencies in one place",
-  description:
-    "Falcon Crypto Markets is a modern multi-asset trading platform providing access to cryptocurrency, stocks, forex and other financial markets, with intuitive trading tools and portfolio management features designed for a seamless trading experience.",
+  description: "Trade the global markets on a top-notch platform.",
+  socialImage: "/assets/imgs/social-preview.jpg",
   maxLeverage: 20, // set to what your licence allows
   licence: "Regulated by Falcon Crypto Market", // required for a real brokerage
   loginUrl: "#",
