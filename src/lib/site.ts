@@ -10,7 +10,7 @@ export const site = {
   legalName: "Falcon Crypto Markets Ltd.",
   tagline: "Trade crypto, stocks and currencies in one place",
   description: "Trade the global markets on a top-notch platform.",
-  socialImage: "/assets/imgs/social-preview.jpg",
+
   maxLeverage: 20, // set to what your licence allows
   licence: "Regulated by Falcon Crypto Market", // required for a real brokerage
   loginUrl: "#",
@@ -22,6 +22,7 @@ export const site = {
   branding: {
     favicon: "/assets/imgs/favicon.ico",
     logo: "/assets/imgs/logo.png",
+    socialImage: "/assets/imgs/social-preview.jpg",
   },
   links: {
     login: `${APP_URL}/login`,
