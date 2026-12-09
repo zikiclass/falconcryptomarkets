@@ -3,12 +3,14 @@
 @tailwind utilities;
 
 html {
-  background: #0c1a2a;
+  background: transparent;
   color-scheme: dark;
   scroll-behavior: smooth;
 }
+
 body {
   @apply bg-ink text-fog font-sans antialiased;
+  background: transparent;
 }
 :focus-visible {
   outline: 2px solid #e3b04b;
