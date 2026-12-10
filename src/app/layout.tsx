@@ -3,7 +3,9 @@ import { Fraunces, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import NextTopLoader from "nextjs-toploader";
 import NavigationPreloader from "@/components/layout/NavigationPreloader";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { site } from "@/lib/site";
+import ThemeProvider from "@/components/ThemeProvider";
 
 const display = Fraunces({
   subsets: ["latin"],
@@ -62,10 +64,23 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>
-        {" "}
-        <NextTopLoader color="#7132f5" height={3} showSpinner={false} />
-        <NavigationPreloader />
-        {children}
+        <ThemeProvider>
+          {/* <NextTopLoader color="#7132f5" height={3} showSpinner={false} />
+          <NavigationPreloader /> */}
+          <NextTopLoader
+            color="#7132f5"
+            initialPosition={0.08}
+            crawlSpeed={200}
+            height={3}
+            crawl={true}
+            showSpinner={false}
+            easing="ease"
+            speed={300}
+            shadow="0 0 12px #7132f5, 0 0 6px #7132f5"
+          />
+          {children}
+          <LanguageSwitcher />
+        </ThemeProvider>
       </body>
     </html>
   );

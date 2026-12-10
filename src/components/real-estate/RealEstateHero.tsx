@@ -7,11 +7,11 @@ import { site } from "@/lib/site";
 
 export default function RealEstateHero() {
   return (
-    <section className="relative isolate overflow-hidden bg-black px-5 pb-24 pt-28 text-white sm:px-8 md:pb-32 md:pt-36">
+    <section className="relative isolate overflow-hidden bg-background px-5 pb-24 pt-28 text-foreground transition-colors duration-300 sm:px-8 md:pb-32 md:pt-36">
       {/* Background effects */}
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-0 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-[#7132f5]/15 blur-[150px]" />
-        <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-purple-900/10 blur-[120px]" />
+        <div className="absolute left-1/2 top-0 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-accent/10 blur-[150px]" />
+        <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-accent/[0.07] blur-[120px]" />
       </div>
 
       <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
@@ -22,17 +22,17 @@ export default function RealEstateHero() {
           transition={{ duration: 0.8 }}
           className="max-w-2xl"
         >
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#7132f5]/40 bg-[#7132f5]/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#b99cff]">
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
             <Building2 size={15} />
             Real estate
           </div>
 
-          <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             A new way to invest in{" "}
-            <span className="text-[#a98aff]">real estate.</span>
+            <span className="text-accent">real estate.</span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-sm leading-8 text-white/55 sm:text-base">
+          <p className="mt-7 max-w-xl text-sm leading-8 text-muted sm:text-base">
             Explore a more accessible approach to real-estate investing.
             Discover opportunities designed to help you build and diversify your
             investment portfolio.
@@ -41,7 +41,7 @@ export default function RealEstateHero() {
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
               href={site.links.register}
-              className="group inline-flex items-center gap-3 rounded-lg bg-[#7132f5] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#824cf7]"
+              className="group inline-flex items-center gap-3 rounded-lg bg-accent px-7 py-4 text-sm font-semibold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
             >
               Get started
               <ArrowUpRight
@@ -50,7 +50,7 @@ export default function RealEstateHero() {
               />
             </Link>
 
-            <span className="text-xs text-white/35">
+            <span className="text-xs text-muted">
               Explore real-estate opportunities
             </span>
           </div>
@@ -63,15 +63,18 @@ export default function RealEstateHero() {
           transition={{ duration: 1, delay: 0.2 }}
           className="relative mx-auto w-full max-w-[540px]"
         >
-          <div className="absolute inset-8 rounded-full bg-[#7132f5]/20 blur-[90px]" />
+          <div className="absolute inset-8 rounded-full bg-accent/20 blur-[90px]" />
 
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#1c1730] via-[#100e19] to-[#08080b] p-5 shadow-2xl shadow-purple-950/30 sm:p-8">
+          <div className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-surface-secondary via-surface to-background p-5 shadow-2xl sm:p-8">
             <div className="mb-8 flex items-center justify-between">
               <div>
-                <p className="text-xs text-white/40">Investment category</p>
-                <p className="mt-1 text-sm font-semibold">Real estate</p>
+                <p className="text-xs text-muted">Investment category</p>
+                <p className="mt-1 text-sm font-semibold text-foreground">
+                  Real estate
+                </p>
               </div>
-              <div className="rounded-full border border-[#7132f5]/30 bg-[#7132f5]/10 px-3 py-1.5 text-[10px] text-[#b99cff]">
+
+              <div className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 text-[10px] text-accent">
                 PROPERTY INVESTING
               </div>
             </div>
@@ -88,6 +91,7 @@ export default function RealEstateHero() {
                     ))}
                   </div>
                 </div>
+
                 <div className="h-full w-[34%] border border-white/10 bg-gradient-to-b from-[#8264b9] to-[#292039] shadow-xl">
                   <div className="grid grid-cols-2 gap-2 p-3">
                     {Array.from({ length: 12 }).map((_, i) => (
@@ -95,6 +99,7 @@ export default function RealEstateHero() {
                     ))}
                   </div>
                 </div>
+
                 <div className="h-[58%] w-[23%] border border-white/10 bg-gradient-to-b from-[#4e3978] to-[#1b1728] shadow-xl">
                   <div className="grid grid-cols-2 gap-2 p-2">
                     {Array.from({ length: 6 }).map((_, i) => (
@@ -105,14 +110,15 @@ export default function RealEstateHero() {
               </div>
             </div>
 
-            <div className="mt-5 flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] p-4">
+            <div className="mt-5 flex items-center justify-between rounded-xl border border-border bg-surface-secondary p-4">
               <div>
-                <p className="text-xs text-white/40">Build your portfolio</p>
-                <p className="mt-1 text-sm font-medium">
+                <p className="text-xs text-muted">Build your portfolio</p>
+                <p className="mt-1 text-sm font-medium text-foreground">
                   Explore property investments
                 </p>
               </div>
-              <Building2 className="text-[#a98aff]" size={25} />
+
+              <Building2 className="text-accent" size={25} />
             </div>
           </div>
         </motion.div>

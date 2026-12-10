@@ -52,20 +52,21 @@ const advantages = [
 
 export default function AboutAdvantages() {
   return (
-    <section className="relative overflow-hidden bg-[#08080b] px-5 py-24 text-white sm:px-8 md:py-32">
-      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#7132f5]/10 blur-[130px]" />
+    <section className="relative overflow-hidden bg-background px-5 py-24 text-foreground transition-colors duration-300 sm:px-8 md:py-32">
+      {/* Background glow */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-accent/10 blur-[130px]" />
 
       <div className="relative mx-auto max-w-7xl">
         <div className="mx-auto mb-16 max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a98aff]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             Why we're different
           </p>
 
-          <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+          <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
             Why choose {site.name}?
           </h2>
 
-          <p className="mt-5 text-sm leading-7 text-white/45 sm:text-base">
+          <p className="mt-5 text-sm leading-7 text-muted sm:text-base">
             We focus on creating a clear, accessible and useful trading
             experience with technology designed around the needs of our users.
           </p>
@@ -82,15 +83,17 @@ export default function AboutAdvantages() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.55, delay: index * 0.08 }}
-                className="group rounded-2xl border border-white/[0.08] bg-[#101014] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#7132f5]/40"
+                className="group rounded-2xl border border-border bg-surface p-7 transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-surface-secondary"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#7132f5]/15 text-[#b99cff] transition group-hover:bg-[#7132f5] group-hover:text-white">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent transition duration-300 group-hover:bg-accent group-hover:text-accent-foreground">
                   <Icon size={23} />
                 </div>
 
-                <h3 className="mt-7 text-lg font-semibold">{item.title}</h3>
+                <h3 className="mt-7 text-lg font-semibold text-foreground">
+                  {item.title}
+                </h3>
 
-                <p className="mt-3 text-sm leading-7 text-white/45">
+                <p className="mt-3 text-sm leading-7 text-muted">
                   {item.description}
                 </p>
               </motion.article>

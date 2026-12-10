@@ -30,22 +30,24 @@ export default function RealEstateFAQ() {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-black px-5 py-24 text-white sm:px-8 md:py-32">
+    <section className="bg-background px-5 py-24 text-foreground transition-colors duration-300 sm:px-8 md:py-32">
       <div className="mx-auto max-w-4xl">
+        {/* Section heading */}
         <div className="mb-12 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a98aff]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             Need some answers?
           </p>
 
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             Real estate FAQs
           </h2>
 
-          <p className="mt-4 text-sm text-white/40">
+          <p className="mt-4 text-sm text-muted">
             Find answers to common questions about property investing.
           </p>
         </div>
 
+        {/* FAQ accordion */}
         <div className="space-y-3">
           {faqs.map((faq, index) => {
             const isOpen = activeIndex === index;
@@ -53,10 +55,10 @@ export default function RealEstateFAQ() {
             return (
               <div
                 key={faq.question}
-                className={`overflow-hidden rounded-xl border transition-colors ${
+                className={`overflow-hidden rounded-xl border transition-colors duration-300 ${
                   isOpen
-                    ? "border-[#7132f5]/40 bg-[#100d19]"
-                    : "border-white/[0.08] bg-[#09090c]"
+                    ? "border-accent/40 bg-accent/[0.06]"
+                    : "border-border bg-surface"
                 }`}
               >
                 <button
@@ -65,13 +67,13 @@ export default function RealEstateFAQ() {
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-5 px-6 py-6 text-left"
                 >
-                  <span className="text-sm font-medium sm:text-base">
+                  <span className="text-sm font-medium text-foreground sm:text-base">
                     {faq.question}
                   </span>
 
                   <ChevronDown
                     size={19}
-                    className={`shrink-0 text-[#a98aff] transition-transform duration-300 ${
+                    className={`shrink-0 text-accent transition-transform duration-300 ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
@@ -85,7 +87,7 @@ export default function RealEstateFAQ() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-6 pb-6 text-sm leading-7 text-white/50">
+                    <p className="px-6 pb-6 text-sm leading-7 text-muted">
                       {faq.answer}
                     </p>
                   </div>

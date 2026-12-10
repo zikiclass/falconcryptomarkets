@@ -9,25 +9,27 @@ import { site } from "@/lib/site";
 
 export default function StocksHero() {
   return (
-    <section className="relative overflow-hidden bg-[#08070d] text-white">
-      <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-purple-700/20 blur-[130px]" />
-      <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-violet-600/20 blur-[130px]" />
+    <section className="relative overflow-hidden bg-background text-foreground transition-colors duration-300">
+      {/* Background effects */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-accent/10 blur-[130px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-accent/10 blur-[130px]" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 pb-24 pt-28 lg:grid-cols-2 lg:px-10 lg:pb-32 lg:pt-36">
+        {/* Hero text */}
         <div>
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-purple-400/20 bg-purple-500/10 px-4 py-2 text-xs font-medium text-purple-300">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-purple-400" />
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-2 text-xs font-medium text-accent">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
             STOCKS & ETF TRADING
           </div>
 
-          <h1 className="max-w-2xl text-4xl font-semibold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="max-w-2xl text-4xl font-semibold leading-[1.12] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             Trade shares on
-            <span className="block bg-gradient-to-r from-purple-400 to-violet-200 bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-accent to-violet-400 bg-clip-text text-transparent">
               your terms.
             </span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-base leading-8 text-white/60 sm:text-lg">
+          <p className="mt-7 max-w-xl text-base leading-8 text-muted sm:text-lg">
             Explore global companies and exchange-traded funds through a modern
             trading experience. Discover familiar brands, follow market
             movements and manage your investments from one intuitive platform.
@@ -36,7 +38,7 @@ export default function StocksHero() {
           <div className="mt-9 flex flex-wrap gap-4">
             <Link
               href={site.links.register}
-              className="group inline-flex items-center gap-3 rounded-full bg-[#7132f5] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#6024df]"
+              className="group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-sm font-semibold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
             >
               Get started
               <ArrowRight
@@ -47,14 +49,14 @@ export default function StocksHero() {
 
             <Link
               href="/markets"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-7 py-4 text-sm font-semibold text-white transition hover:border-purple-400/60 hover:bg-white/5"
+              className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-4 text-sm font-semibold text-foreground transition hover:border-accent/60 hover:bg-accent/5"
             >
               Explore markets
               <ArrowUpRight size={17} />
             </Link>
           </div>
 
-          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 text-sm text-white/50">
+          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-4 text-sm text-muted">
             <span>Explore global companies</span>
             <span>Discover ETFs</span>
             <span>Follow market movements</span>
@@ -63,16 +65,18 @@ export default function StocksHero() {
 
         {/* Stock market illustration */}
         <div className="relative mx-auto w-full max-w-lg">
-          <div className="absolute inset-10 rounded-full bg-purple-600/20 blur-[90px]" />
+          <div className="pointer-events-none absolute inset-10 rounded-full bg-accent/15 blur-[90px]" />
 
-          <div className="relative rounded-[30px] border border-white/10 bg-gradient-to-br from-white/[0.09] to-white/[0.02] p-6 shadow-2xl backdrop-blur-xl sm:p-8">
-            <div className="flex items-center justify-between border-b border-white/10 pb-5">
+          <div className="relative rounded-[30px] border border-border bg-gradient-to-br from-surface-secondary via-surface to-background p-6 shadow-2xl backdrop-blur-xl sm:p-8">
+            <div className="flex items-center justify-between border-b border-border pb-5">
               <div>
-                <p className="text-xs text-white/40">GLOBAL MARKETS</p>
-                <h3 className="mt-1 text-lg font-semibold">Stocks & ETFs</h3>
+                <p className="text-xs text-muted">GLOBAL MARKETS</p>
+                <h3 className="mt-1 text-lg font-semibold text-foreground">
+                  Stocks & ETFs
+                </h3>
               </div>
 
-              <div className="rounded-xl bg-purple-500/15 p-3 text-purple-300">
+              <div className="rounded-xl bg-accent/15 p-3 text-accent">
                 <ChartNoAxesCombined size={24} />
               </div>
             </div>
@@ -106,37 +110,37 @@ export default function StocksHero() {
               ].map((stock) => (
                 <div
                   key={stock.symbol}
-                  className="flex items-center justify-between rounded-xl border border-white/10 bg-black/20 p-4"
+                  className="flex items-center justify-between rounded-xl border border-border bg-background p-4 transition-colors duration-300"
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-full ${stock.color} text-sm font-bold`}
+                      className={`flex h-10 w-10 items-center justify-center rounded-full ${stock.color} text-sm font-bold text-white`}
                     >
                       {stock.initials}
                     </div>
 
                     <div>
-                      <p className="text-sm font-semibold">{stock.name}</p>
-                      <p className="mt-1 text-xs text-white/40">
-                        {stock.symbol}
+                      <p className="text-sm font-semibold text-foreground">
+                        {stock.name}
                       </p>
+                      <p className="mt-1 text-xs text-muted">{stock.symbol}</p>
                     </div>
                   </div>
 
-                  <ArrowUpRight size={18} className="text-purple-400" />
+                  <ArrowUpRight size={18} className="text-accent" />
                 </div>
               ))}
             </div>
 
-            <div className="mt-5 rounded-2xl border border-white/10 bg-black/20 p-5">
+            <div className="mt-5 rounded-2xl border border-border bg-background p-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-white/40">MARKET ACTIVITY</p>
-                  <p className="mt-1 text-sm font-semibold">
+                  <p className="text-xs text-muted">MARKET ACTIVITY</p>
+                  <p className="mt-1 text-sm font-semibold text-foreground">
                     Stock market overview
                   </p>
                 </div>
-                <TrendingUp className="text-purple-400" size={22} />
+                <TrendingUp className="text-accent" size={22} />
               </div>
 
               <svg
@@ -172,7 +176,7 @@ export default function StocksHero() {
                 />
               </svg>
 
-              <p className="mt-2 text-[10px] text-white/30">
+              <p className="mt-2 text-[10px] text-muted">
                 Illustrative chart — not live market data
               </p>
             </div>

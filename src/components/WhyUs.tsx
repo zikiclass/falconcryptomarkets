@@ -1,11 +1,5 @@
 import MarketBoard from "./MarketBoard";
-import {
-  ArrowDownLeft,
-  ArrowUpRight,
-  Globe2,
-  Layers3,
-  Users,
-} from "lucide-react";
+import { ArrowDownLeft, ArrowUpRight, Globe2, Layers3 } from "lucide-react";
 
 const traderStats = [
   ["Win rate", "54.81%"],
@@ -38,22 +32,21 @@ const features = [
 
 export default function WhyUs() {
   return (
-    <section className="relative overflow-hidden bg-black px-5 py-24 text-white">
-      <div className="pointer-events-none absolute left-1/2 top-20 h-96 w-96 -translate-x-1/2 rounded-full bg-purple-700/10 blur-[140px]" />
+    <section className="relative overflow-hidden bg-background px-5 py-24 text-foreground transition-colors duration-300">
+      {/* Subtle purple background glow */}
+      <div className="pointer-events-none absolute left-1/2 top-20 h-96 w-96 -translate-x-1/2 rounded-full bg-accent/10 blur-[140px]" />
 
       <div className="relative mx-auto max-w-6xl">
         {/* Section heading */}
         <div className="mb-14 text-center">
-          <p className="mb-4 text-sm font-medium text-purple-400">
-            Why choose us?
-          </p>
+          <p className="mb-4 text-sm font-medium text-accent">Why choose us?</p>
 
           <h2 className="mx-auto max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
             Everything you need to trade,
-            <span className="text-purple-500"> in one place</span>
+            <span className="text-accent"> in one place</span>
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/60">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-muted">
             Manage assets, place trades, track progress, and move funds
             seamlessly across markets, accounts, and devices.
           </p>
@@ -62,29 +55,29 @@ export default function WhyUs() {
         {/* Main feature panels */}
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Unified asset management */}
-          <article className="overflow-hidden rounded-2xl border border-white/10 bg-[#101014] p-6 sm:p-8">
+          <article className="overflow-hidden rounded-2xl border border-border bg-surface p-6 sm:p-8 transition-colors duration-300">
             <div className="mb-7">
-              <p className="text-sm text-purple-400">
-                Unified asset management
-              </p>
+              <p className="text-sm text-accent">Unified asset management</p>
 
-              <h3 className="mt-2 text-2xl font-semibold">
+              <h3 className="mt-2 text-2xl font-semibold text-foreground">
                 Manage all your assets in one place
               </h3>
 
-              <p className="mt-3 max-w-md text-sm leading-6 text-white/50">
+              <p className="mt-3 max-w-md text-sm leading-6 text-muted">
                 Manage multiple assets and accounts from a single interface.
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-xl border border-white/10 bg-[#08080b]">
-              <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+            <div className="overflow-hidden rounded-xl border border-border bg-surface-secondary">
+              <div className="flex items-center justify-between border-b border-border px-5 py-4">
                 <div>
-                  <p className="text-xs text-white/40">Your portfolio</p>
-                  <p className="mt-1 text-lg font-semibold">Markets</p>
+                  <p className="text-xs text-muted">Your portfolio</p>
+                  <p className="mt-1 text-lg font-semibold text-foreground">
+                    Markets
+                  </p>
                 </div>
 
-                <span className="rounded-full bg-purple-500/10 px-3 py-1 text-xs text-purple-400">
+                <span className="rounded-full bg-accent/10 px-3 py-1 text-xs text-accent">
                   Live markets
                 </span>
               </div>
@@ -94,41 +87,43 @@ export default function WhyUs() {
           </article>
 
           {/* Copy trading */}
-          <article className="overflow-hidden rounded-2xl border border-white/10 bg-[#101014] p-6 sm:p-8">
+          <article className="overflow-hidden rounded-2xl border border-border bg-surface p-6 sm:p-8 transition-colors duration-300">
             <div className="mb-7">
-              <p className="text-sm text-purple-400">Copy trading</p>
+              <p className="text-sm text-accent">Copy trading</p>
 
-              <h3 className="mt-2 text-2xl font-semibold">
+              <h3 className="mt-2 text-2xl font-semibold text-foreground">
                 Follow experienced traders
               </h3>
 
-              <p className="mt-3 text-sm leading-6 text-white/50">
+              <p className="mt-3 text-sm leading-6 text-muted">
                 Discover traders and follow their strategies through copy
                 trading.
               </p>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#08080b] p-5">
+            <div className="rounded-xl border border-border bg-surface-secondary p-5">
               <div className="flex items-center gap-4">
-                <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-purple-500 to-indigo-700 text-lg font-bold">
+                <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-purple-500 to-indigo-700 text-lg font-bold text-white">
                   AM
                 </div>
 
                 <div className="min-w-0">
-                  <h4 className="font-semibold">Alertia Mars</h4>
-                  <p className="mt-1 text-sm text-white/40">@alertiam_</p>
+                  <h4 className="font-semibold text-foreground">
+                    Alertia Mars
+                  </h4>
+                  <p className="mt-1 text-sm text-muted">@alertiam_</p>
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-6 border-b border-white/10 pb-5">
+              <div className="mt-6 flex flex-wrap gap-6 border-b border-border pb-5">
                 <div>
-                  <p className="text-xs text-white/40">Watchers</p>
-                  <p className="mt-1 font-semibold">360</p>
+                  <p className="text-xs text-muted">Watchers</p>
+                  <p className="mt-1 font-semibold text-foreground">360</p>
                 </div>
 
                 <div>
-                  <p className="text-xs text-white/40">Followers</p>
-                  <p className="mt-1 font-semibold">69.6K</p>
+                  <p className="text-xs text-muted">Followers</p>
+                  <p className="mt-1 font-semibold text-foreground">69.6K</p>
                 </div>
               </div>
 
@@ -136,10 +131,10 @@ export default function WhyUs() {
                 {traderStats.map(([label, value]) => (
                   <div
                     key={label}
-                    className="rounded-lg border border-white/5 bg-white/[0.03] p-3"
+                    className="rounded-lg border border-border bg-background p-3"
                   >
-                    <p className="text-xs text-white/40">{label}</p>
-                    <p className="mt-2 text-lg font-semibold tabular-nums">
+                    <p className="text-xs text-muted">{label}</p>
+                    <p className="mt-2 text-lg font-semibold tabular-nums text-foreground">
                       {value}
                     </p>
                   </div>
@@ -148,7 +143,7 @@ export default function WhyUs() {
 
               <button
                 type="button"
-                className="mt-5 w-full rounded-lg bg-[#7132f5] py-3 text-sm font-semibold transition hover:bg-[#814cf7]"
+                className="mt-5 w-full rounded-lg bg-accent py-3 text-sm font-semibold text-accent-foreground transition hover:opacity-90"
               >
                 Copy trader
                 <ArrowUpRight className="ml-2 inline h-4 w-4" />
@@ -165,15 +160,17 @@ export default function WhyUs() {
             return (
               <article
                 key={feature.title}
-                className="rounded-2xl border border-white/10 bg-[#101014] p-6 transition duration-300 hover:-translate-y-1 hover:border-purple-500/40"
+                className="rounded-2xl border border-border bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/40"
               >
-                <div className="mb-6 grid h-12 w-12 place-items-center rounded-xl bg-purple-500/10 text-purple-400">
+                <div className="mb-6 grid h-12 w-12 place-items-center rounded-xl bg-accent/10 text-accent">
                   <Icon size={23} />
                 </div>
 
-                <h3 className="text-lg font-semibold">{feature.title}</h3>
+                <h3 className="text-lg font-semibold text-foreground">
+                  {feature.title}
+                </h3>
 
-                <p className="mt-3 text-sm leading-6 text-white/50">
+                <p className="mt-3 text-sm leading-6 text-muted">
                   {feature.description}
                 </p>
               </article>

@@ -212,12 +212,12 @@ export default function HelpCenterFAQ() {
   }, [filteredFAQs]);
 
   return (
-    <section className="bg-black px-5 pb-28 text-white sm:px-8 md:pb-36">
+    <section className="bg-background px-5 pb-28 text-foreground transition-colors duration-300 sm:px-8 md:pb-36">
       <div className="mx-auto max-w-5xl">
         {/* Search */}
         <div className="mx-auto mb-10 max-w-2xl">
-          <div className="flex h-14 items-center gap-3 rounded-xl border border-white/10 bg-[#0b0b0e] px-5 transition focus-within:border-[#7132f5]">
-            <Search size={19} className="shrink-0 text-white/35" />
+          <div className="flex h-14 items-center gap-3 rounded-xl border border-border bg-surface px-5 transition-colors duration-300 focus-within:border-accent">
+            <Search size={19} className="shrink-0 text-muted" />
 
             <input
               type="search"
@@ -227,7 +227,7 @@ export default function HelpCenterFAQ() {
                 setActiveQuestion(null);
               }}
               placeholder="Search for answers..."
-              className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/30"
+              className="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted"
             />
           </div>
         </div>
@@ -242,10 +242,10 @@ export default function HelpCenterFAQ() {
                 setActiveCategory(category);
                 setActiveQuestion(null);
               }}
-              className={`rounded-lg px-4 py-2.5 text-xs font-medium transition ${
+              className={`rounded-lg px-4 py-2.5 text-xs font-medium transition duration-300 ${
                 activeCategory === category
-                  ? "bg-[#7132f5] text-white"
-                  : "border border-white/10 bg-[#0b0b0e] text-white/50 hover:border-white/25 hover:text-white"
+                  ? "bg-accent text-accent-foreground"
+                  : "border border-border bg-surface text-muted hover:border-accent/40 hover:text-foreground"
               }`}
             >
               {category}
@@ -254,20 +254,20 @@ export default function HelpCenterFAQ() {
         </div>
 
         {/* Results count */}
-        <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-5">
+        <div className="mb-8 flex items-center justify-between border-b border-border pb-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a98aff]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
               Frequently asked questions
             </p>
 
-            <h2 className="mt-2 text-xl font-semibold">
+            <h2 className="mt-2 text-xl font-semibold text-foreground">
               {activeCategory === "All"
                 ? "How can we help you?"
                 : activeCategory}
             </h2>
           </div>
 
-          <span className="text-xs text-white/35">
+          <span className="text-xs text-muted">
             {filteredFAQs.length} questions
           </span>
         </div>
@@ -278,7 +278,7 @@ export default function HelpCenterFAQ() {
             {Object.entries(groupedFAQs).map(([category, questions]) => (
               <div key={category}>
                 {activeCategory === "All" && (
-                  <h3 className="mb-5 text-lg font-semibold text-white">
+                  <h3 className="mb-5 text-lg font-semibold text-foreground">
                     {category}
                   </h3>
                 )}
@@ -290,10 +290,10 @@ export default function HelpCenterFAQ() {
                     return (
                       <div
                         key={faq.originalIndex}
-                        className={`overflow-hidden rounded-xl border transition-colors ${
+                        className={`overflow-hidden rounded-xl border transition-colors duration-300 ${
                           isOpen
-                            ? "border-[#7132f5]/40 bg-[#100d19]"
-                            : "border-white/[0.08] bg-[#09090c] hover:border-white/20"
+                            ? "border-accent/40 bg-accent/[0.05]"
+                            : "border-border bg-surface hover:border-accent/30"
                         }`}
                       >
                         <button
@@ -304,13 +304,13 @@ export default function HelpCenterFAQ() {
                           aria-expanded={isOpen}
                           className="flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
                         >
-                          <span className="text-sm font-medium leading-6 sm:text-base">
+                          <span className="text-sm font-medium leading-6 text-foreground sm:text-base">
                             {faq.question}
                           </span>
 
                           <ChevronDown
                             size={19}
-                            className={`shrink-0 text-[#a98aff] transition-transform duration-300 ${
+                            className={`shrink-0 text-accent transition-transform duration-300 ${
                               isOpen ? "rotate-180" : ""
                             }`}
                           />
@@ -324,7 +324,7 @@ export default function HelpCenterFAQ() {
                           }`}
                         >
                           <div className="overflow-hidden">
-                            <p className="px-5 pb-6 text-sm leading-7 text-white/50 sm:px-6">
+                            <p className="px-5 pb-6 text-sm leading-7 text-muted sm:px-6">
                               {faq.answer}
                             </p>
                           </div>
@@ -337,12 +337,14 @@ export default function HelpCenterFAQ() {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-white/[0.08] bg-[#09090c] px-6 py-16 text-center">
-            <Search size={30} className="mx-auto mb-4 text-white/25" />
+          <div className="rounded-2xl border border-border bg-surface px-6 py-16 text-center">
+            <Search size={30} className="mx-auto mb-4 text-muted" />
 
-            <h3 className="text-lg font-semibold">No answers found</h3>
+            <h3 className="text-lg font-semibold text-foreground">
+              No answers found
+            </h3>
 
-            <p className="mt-2 text-sm text-white/40">
+            <p className="mt-2 text-sm text-muted">
               Try another keyword or select a different category.
             </p>
 
@@ -353,7 +355,7 @@ export default function HelpCenterFAQ() {
                 setActiveCategory("All");
                 setActiveQuestion(null);
               }}
-              className="mt-6 rounded-lg bg-[#7132f5] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#824cf7]"
+              className="mt-6 rounded-lg bg-accent px-5 py-2.5 text-xs font-semibold text-accent-foreground transition hover:opacity-90"
             >
               Clear filters
             </button>
@@ -361,16 +363,18 @@ export default function HelpCenterFAQ() {
         )}
 
         {/* Contact support */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-5 rounded-2xl border border-[#7132f5]/20 bg-gradient-to-br from-[#171025] to-[#0b0b0e] p-7 sm:flex-row sm:p-9">
+        <div className="mt-16 flex flex-col items-center justify-between gap-5 rounded-2xl border border-accent/25 bg-gradient-to-br from-accent/15 via-surface to-surface-secondary p-7 transition-colors duration-300 sm:flex-row sm:p-9">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#7132f5]/20 text-[#b99cff]">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
               <MessageCircle size={23} />
             </div>
 
             <div>
-              <h3 className="text-base font-semibold">Still need help?</h3>
+              <h3 className="text-base font-semibold text-foreground">
+                Still need help?
+              </h3>
 
-              <p className="mt-2 text-sm leading-6 text-white/45">
+              <p className="mt-2 text-sm leading-6 text-muted">
                 Can't find the answer you're looking for? Contact our support
                 team.
               </p>
@@ -379,7 +383,7 @@ export default function HelpCenterFAQ() {
 
           <Link
             href="/contact"
-            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#7132f5] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#824cf7]"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
           >
             Contact us
           </Link>

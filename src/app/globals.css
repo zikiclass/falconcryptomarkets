@@ -10,7 +10,16 @@ html {
 
 body {
   @apply bg-ink text-fog font-sans antialiased;
-  background: transparent;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  min-height: 100vh;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+* {
+  border-color: hsl(var(--border));
 }
 :focus-visible {
   outline: 2px solid #e3b04b;
@@ -30,6 +39,38 @@ body {
     animation: none !important;
     transition: none !important;
   }
+}
+
+:root {
+  color-scheme: light;
+
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+
+  --surface: 210 40% 98%;
+  --surface-secondary: 210 40% 94%;
+
+  --border: 214 32% 88%;
+  --muted: 215 16% 45%;
+
+  --accent: 263 90% 58%;
+  --accent-foreground: 0 0% 100%;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: 0 0% 0%;
+  --foreground: 0 0% 98%;
+
+  --surface: 0 0% 5%;
+  --surface-secondary: 0 0% 9%;
+
+  --border: 0 0% 20%;
+  --muted: 0 0% 65%;
+
+  --accent: 263 90% 65%;
+  --accent-foreground: 0 0% 100%;
 }
 
 /* ==========================================

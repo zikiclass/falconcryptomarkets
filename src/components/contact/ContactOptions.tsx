@@ -28,7 +28,7 @@ const contactOptions = [
 
 export default function ContactOptions() {
   return (
-    <section className="bg-black px-5 pb-28 text-white sm:px-8 md:pb-36">
+    <section className="bg-background px-5 pb-28 text-foreground transition-colors duration-300 sm:px-8 md:pb-36">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-5 md:grid-cols-2">
           {contactOptions.map((item, index) => {
@@ -44,15 +44,17 @@ export default function ContactOptions() {
                   duration: 0.65,
                   delay: index * 0.12,
                 }}
-                className="group flex min-h-[300px] flex-col rounded-2xl border border-white/[0.09] bg-[#0b0b0e] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#7132f5]/40 sm:p-9"
+                className="group flex min-h-[300px] flex-col rounded-2xl border border-border bg-surface p-7 transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-surface-secondary sm:p-9"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-[#7132f5]/20 bg-[#7132f5]/10 text-[#b99cff] transition group-hover:bg-[#7132f5] group-hover:text-white">
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent transition duration-300 group-hover:bg-accent group-hover:text-accent-foreground">
                   <Icon size={25} />
                 </div>
 
-                <h2 className="mt-8 text-xl font-semibold">{item.title}</h2>
+                <h2 className="mt-8 text-xl font-semibold text-foreground">
+                  {item.title}
+                </h2>
 
-                <p className="mt-3 max-w-md text-sm leading-7 text-white/45">
+                <p className="mt-3 max-w-md text-sm leading-7 text-muted">
                   {item.description}
                 </p>
 
@@ -60,7 +62,7 @@ export default function ContactOptions() {
                   {item.external ? (
                     <a
                       href={item.href}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#b99cff] transition hover:text-white"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:opacity-75"
                     >
                       {item.action}
                       <ArrowUpRight size={16} />
@@ -68,7 +70,7 @@ export default function ContactOptions() {
                   ) : (
                     <Link
                       href={item.href}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#b99cff] transition hover:text-white"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:opacity-75"
                     >
                       {item.action}
                       <ArrowUpRight size={16} />

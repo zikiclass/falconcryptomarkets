@@ -28,7 +28,7 @@ export default function AboutMission() {
   return (
     <section
       id="our-mission"
-      className="bg-black px-5 py-24 text-white sm:px-8 md:py-32"
+      className="bg-background px-5 py-24 text-foreground transition-colors duration-300 sm:px-8 md:py-32"
     >
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
@@ -38,39 +38,47 @@ export default function AboutMission() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a98aff]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
               Our mission
             </p>
 
-            <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+            <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
               Making financial technology more accessible and transparent.
             </h2>
 
-            <p className="mt-6 text-sm leading-8 text-white/50 sm:text-base">
+            <p className="mt-6 text-sm leading-8 text-muted sm:text-base">
               At {`Falcon Crypto Market`}, our mission is to provide a
               straightforward platform where users can explore financial
               markets, access useful trading tools and make informed decisions.
             </p>
 
-            <p className="mt-5 text-sm leading-8 text-white/50 sm:text-base">
+            <p className="mt-5 text-sm leading-8 text-muted sm:text-base">
               We believe a better trading experience starts with clear
               information, intuitive technology and an understanding of the
               risks involved in financial markets.
             </p>
 
             <div className="mt-10 grid grid-cols-2 gap-4">
-              <div className="rounded-xl border border-white/[0.08] bg-[#0b0b0e] p-5">
-                <Target className="text-[#a98aff]" size={23} />
-                <h3 className="mt-4 text-sm font-semibold">Our vision</h3>
-                <p className="mt-2 text-xs leading-6 text-white/40">
+              <div className="rounded-xl border border-border bg-surface p-5 transition-colors duration-300">
+                <Target className="text-accent" size={23} />
+
+                <h3 className="mt-4 text-sm font-semibold text-foreground">
+                  Our vision
+                </h3>
+
+                <p className="mt-2 text-xs leading-6 text-muted">
                   A more informed and accessible financial marketplace.
                 </p>
               </div>
 
-              <div className="rounded-xl border border-white/[0.08] bg-[#0b0b0e] p-5">
-                <Eye className="text-[#a98aff]" size={23} />
-                <h3 className="mt-4 text-sm font-semibold">Our approach</h3>
-                <p className="mt-2 text-xs leading-6 text-white/40">
+              <div className="rounded-xl border border-border bg-surface p-5 transition-colors duration-300">
+                <Eye className="text-accent" size={23} />
+
+                <h3 className="mt-4 text-sm font-semibold text-foreground">
+                  Our approach
+                </h3>
+
+                <p className="mt-2 text-xs leading-6 text-muted">
                   Transparency, usability and responsible trading.
                 </p>
               </div>
@@ -88,15 +96,18 @@ export default function AboutMission() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.12 }}
-                  className="flex gap-5 rounded-2xl border border-white/[0.08] bg-[#0b0b0e] p-6 transition hover:border-[#7132f5]/40 sm:p-7"
+                  className="flex gap-5 rounded-2xl border border-border bg-surface p-6 transition duration-300 hover:border-accent/40 hover:bg-surface-secondary sm:p-7"
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#7132f5]/15 text-[#b99cff]">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
                     <Icon size={23} />
                   </div>
 
                   <div>
-                    <h3 className="text-base font-semibold">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-7 text-white/45">
+                    <h3 className="text-base font-semibold text-foreground">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-7 text-muted">
                       {item.description}
                     </p>
                   </div>

@@ -6,6 +6,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X, ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/site";
 import Image from "next/image";
+import ThemeToggle from "./ThemeToggle";
+
 const menuGroups = [
   {
     label: "Explore",
@@ -79,7 +81,7 @@ export default function Header() {
 
   return (
     <header
-      className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/90 backdrop-blur-xl"
+      className="sticky top-0 z-50 w-full border-border bg-background/90 backdrop-blur-xl transition-colors duration-300"
       onKeyDown={(event) => {
         if (event.key === "Escape") closeMenus();
       }}
@@ -122,8 +124,8 @@ export default function Header() {
                 }
                 className={`flex items-center gap-2 py-5 text-[14px] font-medium transition-colors duration-200 ${
                   activeMenu === group.label
-                    ? "text-white"
-                    : "text-white/65 hover:text-white"
+                    ? "text-foreground"
+                    : "text-muted hover:text-foreground"
                 }`}
               >
                 {group.label}
@@ -150,7 +152,7 @@ export default function Header() {
                       duration: 0.2,
                       ease: "easeOut",
                     }}
-                    className="absolute left-1/2 top-full z-50 w-[280px] -translate-x-1/2 rounded-xl border border-white/10 bg-[#101010] p-2 shadow-2xl shadow-black/50"
+                    className="absolute left-1/2 top-full z-50 w-[280px] -translate-x-1/2 rounded-xl border border-border bg-surface p-2 shadow-2xl shadow-black/10"
                   >
                     {group.links.map((link, index) => (
                       <motion.div
@@ -165,20 +167,20 @@ export default function Header() {
                         <Link
                           href={link.href}
                           onClick={closeMenus}
-                          className="group flex items-center justify-between rounded-lg px-4 py-3 transition-colors duration-200 hover:bg-white/[0.06]"
+                          className="group flex items-center justify-between rounded-lg px-4 py-3 transition-colors duration-200 hover:bg-surface-secondary"
                         >
                           <div>
-                            <p className="text-sm font-medium text-white">
+                            <p className="text-sm font-medium text-foreground">
                               {link.label}
                             </p>
-                            <p className="mt-1 text-xs text-white/40">
+                            <p className="mt-1 text-xs text-muted">
                               {link.description}
                             </p>
                           </div>
 
                           <ArrowUpRight
                             size={15}
-                            className="text-white/30 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#9b78ff]"
+                            className="text-muted transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
                           />
                         </Link>
                       </motion.div>
@@ -192,16 +194,18 @@ export default function Header() {
 
         {/* Desktop action buttons */}
         <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
+
           <Link
             href={loginUrl}
-            className="rounded-md border border-white/15 px-5 py-3 text-[13px] font-medium text-white transition-all duration-200 hover:border-white/40 hover:bg-white/[0.05]"
+            className="rounded-md border border-border px-5 py-3 text-[13px] font-medium text-foreground transition-all duration-200 hover:bg-surface-secondary"
           >
             Log in
           </Link>
 
           <Link
             href={signupUrl}
-            className="rounded-md bg-[#7132f5] px-5 py-3 text-[13px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#8250f7] hover:shadow-lg hover:shadow-purple-500/20"
+            className="rounded-md bg-accent px-5 py-3 text-[13px] font-semibold text-accent-foreground transition-all duration-200 hover:opacity-90"
           >
             Get started
           </Link>
@@ -209,23 +213,23 @@ export default function Header() {
 
         {/* Mobile Login and menu button */}
         <div className="relative z-10 flex items-center gap-3 md:hidden">
-          {/* Mobile Login */}
+          <ThemeToggle />
+
           <Link
             href={loginUrl}
             onClick={closeMenus}
-            className="rounded-md border border-white/20 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+            className="rounded-md border border-border px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-secondary"
           >
             Log in
           </Link>
 
-          {/* Mobile menu icon */}
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-white/15 text-white transition-colors hover:bg-white/10"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-surface-secondary"
           >
             <AnimatePresence mode="wait" initial={false}>
               {mobileOpen ? (
@@ -263,7 +267,7 @@ export default function Header() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="overflow-hidden border-t border-white/10 bg-[#080808] md:hidden"
+            className="overflow-hidden border-t border-border bg-background md:hidden"
           >
             <div className="space-y-5 px-6 py-6">
               {menuGroups.map((group, index) => (
@@ -280,7 +284,7 @@ export default function Header() {
                         activeMenu === group.label ? null : group.label,
                       )
                     }
-                    className="flex w-full items-center justify-between py-2 text-left text-sm font-semibold text-white"
+                    className="flex w-full items-center justify-between py-2 text-left text-sm font-semibold text-foreground"
                   >
                     {group.label}
 
@@ -307,7 +311,7 @@ export default function Header() {
                               key={link.href}
                               href={link.href}
                               onClick={closeMenus}
-                              className="block border-l border-white/10 py-3 pl-4 text-sm text-white/55 transition-colors hover:border-purple-500 hover:text-white"
+                              className="block border-l border-border py-3 pl-4 text-sm text-muted transition-colors hover:border-accent hover:text-foreground"
                             >
                               {link.label}
                             </Link>
@@ -319,11 +323,11 @@ export default function Header() {
                 </motion.div>
               ))}
 
-              <div className="grid grid-cols-2 gap-3 border-t border-white/10 pt-5">
+              <div className="grid grid-cols-2 gap-3 border-t border-border pt-5">
                 <Link
                   href={loginUrl}
                   onClick={closeMenus}
-                  className="rounded-md border border-white/15 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-white/5"
+                  className="rounded-md border border-border py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface-secondary"
                 >
                   Log in
                 </Link>
@@ -331,7 +335,7 @@ export default function Header() {
                 <Link
                   href={signupUrl}
                   onClick={closeMenus}
-                  className="rounded-md bg-[#7132f5] py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#8250f7]"
+                  className="rounded-md bg-accent py-3 text-center text-sm font-semibold text-accent-foreground transition-colors hover:opacity-90"
                 >
                   Get started
                 </Link>

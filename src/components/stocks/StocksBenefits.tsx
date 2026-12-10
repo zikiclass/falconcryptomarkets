@@ -30,20 +30,21 @@ const benefits = [
 
 export default function StocksBenefits() {
   return (
-    <section className="relative overflow-hidden bg-[#09080f] px-6 py-24 text-white lg:px-10">
-      <div className="absolute -right-40 top-0 h-96 w-96 rounded-full bg-purple-700/15 blur-[120px]" />
+    <section className="relative overflow-hidden bg-background px-6 py-24 text-foreground transition-colors duration-300 lg:px-10">
+      {/* Background glow */}
+      <div className="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-accent/10 blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="text-xs font-semibold uppercase tracking-[3px] text-purple-400">
+          <span className="text-xs font-semibold uppercase tracking-[3px] text-accent">
             Your trading experience
           </span>
 
-          <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
+          <h2 className="mt-5 text-3xl font-semibold leading-tight text-foreground sm:text-4xl lg:text-5xl">
             Everything you need to explore stock markets
           </h2>
 
-          <p className="mt-6 text-sm leading-8 text-white/50">
+          <p className="mt-6 text-sm leading-8 text-muted">
             Access a convenient environment for discovering, following and
             managing supported stock market assets.
           </p>
@@ -56,19 +57,21 @@ export default function StocksBenefits() {
             return (
               <div
                 key={item.title}
-                className="rounded-2xl border border-white/10 bg-white/[0.035] p-8 transition hover:-translate-y-1 hover:border-purple-500/40 hover:bg-white/[0.055]"
+                className="rounded-2xl border border-border bg-surface p-8 transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-surface-secondary"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-500/15 text-purple-400">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent">
                   <Icon size={23} />
                 </div>
 
-                <p className="mt-7 text-xs font-semibold tracking-widest text-purple-400">
+                <p className="mt-7 text-xs font-semibold tracking-widest text-accent">
                   0{index + 1}
                 </p>
 
-                <h3 className="mt-3 text-xl font-semibold">{item.title}</h3>
+                <h3 className="mt-3 text-xl font-semibold text-foreground">
+                  {item.title}
+                </h3>
 
-                <p className="mt-4 text-sm leading-7 text-white/50">
+                <p className="mt-4 text-sm leading-7 text-muted">
                   {item.description}
                 </p>
               </div>
@@ -79,7 +82,7 @@ export default function StocksBenefits() {
         <div className="mt-12 text-center">
           <Link
             href={site.links.register}
-            className="inline-flex items-center gap-3 rounded-full bg-purple-600 px-7 py-4 text-sm font-semibold transition hover:bg-purple-500"
+            className="inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-sm font-semibold text-accent-foreground transition hover:-translate-y-0.5 hover:opacity-90"
           >
             Start exploring
             <ArrowRight size={17} />

@@ -30,23 +30,23 @@ export default function CryptoFAQ() {
   const [active, setActive] = useState<number | null>(0);
 
   return (
-    <section className="bg-white px-6 py-24 text-[#111] lg:px-10">
+    <section className="bg-background px-6 py-24 text-foreground transition-colors duration-300 lg:px-10">
       <div className="mx-auto max-w-4xl">
         <div className="text-center">
-          <span className="text-xs font-semibold uppercase tracking-[3px] text-purple-600">
+          <span className="text-xs font-semibold uppercase tracking-[3px] text-accent">
             Support
           </span>
 
-          <h2 className="mt-4 text-3xl font-semibold sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-semibold text-foreground sm:text-4xl">
             Crypto FAQs
           </h2>
 
-          <p className="mt-4 text-sm text-gray-500">
+          <p className="mt-4 text-sm text-muted">
             Find answers to common questions about cryptocurrency trading.
           </p>
         </div>
 
-        <div className="mt-12 divide-y divide-gray-200 border-y border-gray-200">
+        <div className="mt-12 divide-y divide-border border-y border-border">
           {questions.map((item, index) => {
             const isOpen = active === index;
 
@@ -58,15 +58,15 @@ export default function CryptoFAQ() {
                   className="flex w-full items-center justify-between gap-5 text-left"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-base font-semibold sm:text-lg">
+                  <span className="text-base font-semibold text-foreground transition-colors hover:text-accent sm:text-lg">
                     {item.question}
                   </span>
 
                   <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition ${
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
                       isOpen
-                        ? "rotate-180 bg-purple-600 text-white"
-                        : "bg-purple-50 text-purple-600"
+                        ? "rotate-180 bg-accent text-accent-foreground"
+                        : "bg-accent/10 text-accent"
                     }`}
                   >
                     <ChevronDown size={18} />
@@ -74,7 +74,7 @@ export default function CryptoFAQ() {
                 </button>
 
                 {isOpen && (
-                  <p className="max-w-3xl pt-5 text-sm leading-8 text-gray-500">
+                  <p className="max-w-3xl pt-5 text-sm leading-8 text-muted">
                     {item.answer}
                   </p>
                 )}

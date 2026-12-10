@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, Star, ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/site";
+
 const assets = [
   {
     name: "Bitcoin",
@@ -164,21 +165,22 @@ export default function MarketsTable() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-black px-5 pb-24 text-white sm:px-8 md:pb-32">
-      <div className="pointer-events-none absolute left-1/2 top-20 h-72 w-96 -translate-x-1/2 rounded-full bg-[#7132f5]/[0.06] blur-[120px]" />
+    <section className="relative overflow-hidden bg-background px-5 pb-24 text-foreground transition-colors duration-300 sm:px-8 md:pb-32">
+      {/* Purple background glow */}
+      <div className="pointer-events-none absolute left-1/2 top-20 h-72 w-96 -translate-x-1/2 rounded-full bg-accent/[0.06] blur-[120px]" />
 
       <div className="relative mx-auto max-w-7xl">
         {/* Section heading */}
         <div className="mb-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a98aff]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             Trading opportunities
           </p>
 
-          <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             Supported Markets
           </h2>
 
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-white/50 sm:text-base">
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:text-base">
             Get access to all the markets listed below and many more using our
             powerful trading platform.
           </p>
@@ -194,8 +196,8 @@ export default function MarketsTable() {
                 onClick={() => setActiveFilter(filter)}
                 className={`rounded-lg px-5 py-2.5 text-xs font-medium transition ${
                   activeFilter === filter
-                    ? "bg-[#7132f5] text-white"
-                    : "border border-white/10 bg-[#0b0b0d] text-white/55 hover:border-white/25 hover:text-white"
+                    ? "bg-accent text-accent-foreground"
+                    : "border border-border bg-surface text-muted hover:border-accent/40 hover:text-foreground"
                 }`}
               >
                 {filter}
@@ -203,31 +205,32 @@ export default function MarketsTable() {
             ))}
           </div>
 
-          <div className="flex h-11 w-full items-center gap-3 rounded-lg border border-white/10 bg-[#0b0b0d] px-4 lg:max-w-[300px]">
-            <Search size={16} className="shrink-0 text-white/35" />
+          {/* Search input */}
+          <div className="flex h-11 w-full items-center gap-3 rounded-lg border border-border bg-surface px-4 transition-colors lg:max-w-[300px]">
+            <Search size={16} className="shrink-0 text-muted" />
 
             <input
               type="text"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search markets..."
-              className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/30"
+              className="w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted"
             />
           </div>
         </div>
 
         {/* Demo data notice */}
-        <p className="mb-4 text-xs text-white/35">
+        <p className="mb-4 text-xs text-muted">
           Illustrative prices only. Connect a live market-data provider before
           displaying real-time prices.
         </p>
 
         {/* Market table */}
-        <div className="overflow-hidden rounded-xl border border-white/[0.09] bg-[#09090b]">
+        <div className="overflow-hidden rounded-xl border border-border bg-surface transition-colors">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-white/10 bg-white/[0.025] text-[11px] uppercase tracking-wider text-white/40">
+                <tr className="border-b border-border bg-surface-secondary text-[11px] uppercase tracking-wider text-muted">
                   <th className="w-12 px-5 py-5">Watch</th>
                   <th className="px-5 py-5">Asset</th>
                   <th className="px-5 py-5">Symbol</th>
@@ -244,7 +247,7 @@ export default function MarketsTable() {
                   return (
                     <tr
                       key={asset.symbol}
-                      className="border-b border-white/[0.06] transition-colors hover:bg-white/[0.025]"
+                      className="border-b border-border transition-colors hover:bg-surface-secondary"
                     >
                       <td className="px-5 py-5">
                         <button
@@ -255,7 +258,7 @@ export default function MarketsTable() {
                               : `Add ${asset.name} to watchlist`
                           }
                           onClick={() => toggleFavorite(asset.symbol)}
-                          className="text-white/25 transition hover:text-yellow-400"
+                          className="text-muted transition hover:text-yellow-400"
                         >
                           <Star
                             size={17}
@@ -268,7 +271,7 @@ export default function MarketsTable() {
                       <td className="px-5 py-5">
                         <div className="flex items-center gap-3">
                           <div
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold"
                             style={{
                               backgroundColor: `${asset.color}22`,
                               color: asset.color,
@@ -277,30 +280,30 @@ export default function MarketsTable() {
                             {asset.initials}
                           </div>
 
-                          <span className="whitespace-nowrap text-sm font-medium text-white">
+                          <span className="whitespace-nowrap text-sm font-medium text-foreground">
                             {asset.name}
                           </span>
                         </div>
                       </td>
 
-                      <td className="px-5 py-5 text-sm font-medium text-white/65">
+                      <td className="px-5 py-5 text-sm font-medium text-muted">
                         {asset.symbol}
                       </td>
 
                       <td className="px-5 py-5">
-                        <span className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white/55">
+                        <span className="rounded-md border border-border bg-surface-secondary px-3 py-1.5 text-xs text-muted">
                           {asset.type}
                         </span>
                       </td>
 
-                      <td className="px-5 py-5 text-sm font-medium tabular-nums text-white">
+                      <td className="px-5 py-5 text-sm font-medium tabular-nums text-foreground">
                         ${asset.price}
                       </td>
 
                       <td className="px-5 py-5 text-right">
                         <Link
                           href={site.links.login}
-                          className="inline-flex items-center gap-2 rounded-md bg-[#7132f5]/15 px-4 py-2.5 text-xs font-semibold text-[#bca8ff] transition hover:bg-[#7132f5] hover:text-white"
+                          className="inline-flex items-center gap-2 rounded-md bg-accent/10 px-4 py-2.5 text-xs font-semibold text-accent transition hover:bg-accent hover:text-accent-foreground"
                         >
                           Trade
                           <ArrowUpRight size={13} />
@@ -314,7 +317,7 @@ export default function MarketsTable() {
                   <tr>
                     <td
                       colSpan={6}
-                      className="px-5 py-16 text-center text-sm text-white/40"
+                      className="px-5 py-16 text-center text-sm text-muted"
                     >
                       No markets found. Try another search.
                     </td>
@@ -329,7 +332,7 @@ export default function MarketsTable() {
         <div className="mt-8 flex justify-center">
           <Link
             href={site.links.login}
-            className="group inline-flex items-center gap-2 rounded-md border border-white/15 px-6 py-3 text-sm font-medium text-white transition hover:border-[#7132f5] hover:bg-[#7132f5]/10"
+            className="group inline-flex items-center gap-2 rounded-md border border-border px-6 py-3 text-sm font-medium text-foreground transition hover:border-accent hover:bg-accent/10 hover:text-accent"
           >
             See all markets
             <ArrowUpRight
