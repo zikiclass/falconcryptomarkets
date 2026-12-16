@@ -6,6 +6,7 @@ import NavigationPreloader from "@/components/layout/NavigationPreloader";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { site } from "@/lib/site";
 import ThemeProvider from "@/components/ThemeProvider";
+import CookieConsent from "@/components/CookieConsent";
 
 const display = Fraunces({
   subsets: ["latin"],
@@ -80,6 +81,7 @@ export default function RootLayout({
           />
           {children}
           <LanguageSwitcher />
+          <CookieConsent />
         </ThemeProvider>
       </body>
     </html>

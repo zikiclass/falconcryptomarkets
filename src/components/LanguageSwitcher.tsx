@@ -178,16 +178,62 @@ export default function LanguageSwitcher() {
         .gt_float_switcher .gt-selected {
           background: #ffffff !important;
           color: #111111 !important;
-          border-radius: 3px !important;
+          border-radius: 5px !important;
+          font-size: 13px !important;
         }
 
         .gt_float_switcher .gt_options {
           z-index: 999999 !important;
+          min-width: 220px !important;
         }
 
+        .gt_float_switcher .gt_options a {
+          white-space: nowrap !important;
+          font-size: 12px !important;
+          padding: 8px 12px !important;
+        }
+
+        /* Mobile screens */
         @media (max-width: 640px) {
           .gt_float_switcher {
-            max-width: 150px;
+            max-width: none !important;
+            font-size: 11px !important;
+          }
+
+          .gt_float_switcher .gt-selected {
+            font-size: 10px !important;
+            padding: 5px 8px !important;
+          }
+
+          /* Wider dropdown */
+          .gt_float_switcher .gt_options {
+            width: 250px !important;
+            min-width: 250px !important;
+            max-width: 90vw !important;
+            max-height: 300px !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            box-sizing: border-box !important;
+          }
+
+          .gt_float_switcher .gt_options a {
+            font-size: 10px !important;
+            padding: 8px 10px !important;
+            white-space: nowrap !important;
+            line-height: 1.5 !important;
+          }
+        }
+
+        /* Very small phones */
+        @media (max-width: 380px) {
+          .gt_float_switcher .gt_options {
+            width: 230px !important;
+            min-width: 230px !important;
+            max-width: 90vw !important;
+          }
+
+          .gt_float_switcher .gt_options a {
+            font-size: 9px !important;
           }
         }
       `}</style>
