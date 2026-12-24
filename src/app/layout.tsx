@@ -7,6 +7,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { site } from "@/lib/site";
 import ThemeProvider from "@/components/ThemeProvider";
 import CookieConsent from "@/components/CookieConsent";
+import GlobalChat from "@/components/GlobalChat";
 
 const display = Fraunces({
   subsets: ["latin"],
@@ -80,6 +81,7 @@ export default function RootLayout({
             shadow="0 0 12px #7132f5, 0 0 6px #7132f5"
           />
           {children}
+          <GlobalChat />
           <LanguageSwitcher />
           <CookieConsent />
         </ThemeProvider>
